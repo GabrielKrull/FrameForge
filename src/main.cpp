@@ -8,6 +8,7 @@
 #include "capture/ReconnectPolicy.h"
 #include "capture/VideoCapturer.h"
 #include "capture/VirtualCameraSupport.h"
+#include "virtual_camera/VirtualCameraSession.h"
 #include "preview/PreviewController.h"
 #include "audio/AudioCapturer.h"
 #include "audio/AudioEnumerator.h"
@@ -49,6 +50,7 @@ struct Options {
     bool   noAudio          = false;
     bool   audioMonitor     = false;
     bool   virtualCameraCheck = false;
+    bool   virtualCameraSession = false;
 };
 
 void PrintUsage() {
@@ -62,6 +64,7 @@ void PrintUsage() {
         "  --type <n>              Media type index (default: auto-select)\n"
         "  --preview               Show a native preview window (D3D11)\n"
         "  --virtual-camera-check  Check Windows software virtual camera API support\n"
+        "  --virtual-camera-session Start synthetic virtual camera until Enter\n"
         "  --list                  List devices and media types, then exit\n"
         "\n"
         "Recovery and diagnostics:\n"
@@ -102,6 +105,8 @@ Options ParseArgs(int argc, char* argv[]) {
             opts.preview = true;
         } else if (arg == "--virtual-camera-check") {
             opts.virtualCameraCheck = true;
+        } else if (arg == "--virtual-camera-session") {
+            opts.virtualCameraSession = true;
         } else if (arg == "--reconnect" && i + 1 < argc) {
             opts.reconnectAttempts = std::atoi(argv[++i]);
         } else if (arg == "--reconnect-delay" && i + 1 < argc) {
@@ -337,6 +342,17 @@ int main(int argc, char* argv[]) {
                   << "This checks platform capability only; it does not create a camera,\n"
                   << "register a media source, or verify OBS compatibility.\n";
         return support.supported ? 0 : 2;
+    }
+
+    if (opts.virtualCameraSession) {
+        const HRESULT sessionHr = virtual_camera::RunSyntheticSession();
+        if (FAILED(sessionHr)) {
+            std::cerr << std::format(
+                "Synthetic virtual camera session failed: {}\n",
+                HResultToString(sessionHr));
+            return 1;
+        }
+        return 0;
     }
 
     // Enumerate devices

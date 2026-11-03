@@ -1,0 +1,259 @@
+Start testing: Nov 03 09:06 Hora oficial do Brasil
+----------------------------------------------------------
+1/11 Testing: Metrics
+1/11 Test: Metrics
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_metrics.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"Metrics" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Metrics Tests ===
+
+TestEmptyMetrics
+TestSingleFrame
+TestSteady30FPS
+TestSteady60FPS
+TestDroppedFrames
+TestJitteryIntervals
+TestReset
+TestGetFrameCount
+
+27/27 assertions passed
+ALL TESTS PASSED
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"Metrics" end time: Nov 03 09:06 Hora oficial do Brasil
+"Metrics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/11 Testing: Logger
+2/11 Test: Logger
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_logger.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"Logger" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Logger Tests ===
+
+TestBasicLogging
+TestLogLevels
+TestSetLevel
+TestSetLevelDebug
+TestLevelLabels
+TestTimestampFormat
+TestThreadSafety
+TestEmptyMessage
+TestGetLevel
+TestGlobalInstance
+
+26/26 assertions passed
+ALL TESTS PASSED
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"Logger" end time: Nov 03 09:06 Hora oficial do Brasil
+"Logger" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/11 Testing: FrameQueue
+3/11 Test: FrameQueue
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_frame_queue.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"FrameQueue" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Frame queue tests ===
+TestFifoOrder
+TestDropOldestWhenFull
+TestWaitPopTimeout
+TestWaitPopWakesProducer
+TestCloseRejectsAndDrains
+TestClearCountsDrops
+TestFrameQueueAccounting
+
+35/35 assertions passed
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"FrameQueue" end time: Nov 03 09:06 Hora oficial do Brasil
+"FrameQueue" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/11 Testing: CaptureState
+4/11 Test: CaptureState
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_capture_state.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"CaptureState" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Capture state tests ===
+TestDefaultState
+TestHappyPathTransitions
+TestInvalidTransitionsAreRejected
+TestSameStateIsAccepted
+TestShutdownTransition
+TestForceBypassesValidation
+TestStateNames
+
+33/33 assertions passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"CaptureState" end time: Nov 03 09:06 Hora oficial do Brasil
+"CaptureState" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/11 Testing: ReconnectPolicy
+5/11 Test: ReconnectPolicy
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_reconnect_policy.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"ReconnectPolicy" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Reconnect policy tests ===
+TestRetryBudget
+TestUnlimitedRetries
+TestNonPositiveFailuresAreAllowed
+TestExponentialBackoff
+TestInvalidAttemptIsClampedToFirst
+TestZeroBaseDelay
+TestMultiplierBelowOneIsNeutralised
+TestMaxDelayBelowBaseIsRaisedToBase
+
+25/25 assertions passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"ReconnectPolicy" end time: Nov 03 09:06 Hora oficial do Brasil
+"ReconnectPolicy" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/11 Testing: Telemetry
+6/11 Test: Telemetry
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_telemetry.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"Telemetry" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Telemetry tests ===
+TestCounters
+TestThreadSafeCounters
+TestStateEventsOnlyOnChange
+TestBoundedEventLog
+TestReconnectAccounting
+TestSummaryEmission
+TestExportJson
+TestAudioTelemetry
+TestReset
+
+58/58 assertions passed
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"Telemetry" end time: Nov 03 09:06 Hora oficial do Brasil
+"Telemetry" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/11 Testing: CaptureRunner
+7/11 Test: CaptureRunner
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_capture_runner.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"CaptureRunner" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+=== Capture runner tests ===
+TestHappyPath
+TestRetryThenSuccess
+TestRetryBudgetExhausted
+[2026-11-03 09:06:47.328] [ERROR] [CaptureRunner] Retry budget exhausted after 3 consecutive failure(s)
+TestRunFailureRecovers
+TestFactoryFailure
+[2026-11-03 09:06:47.360] [ERROR] [CaptureRunner] Retry budget exhausted after 2 consecutive failure(s)
+TestStopBeforeStart
+TestCancelDuringBackoff
+TestDeadlineDuringBackoffIsSuccess
+
+55/55 assertions passed
+<end of output>
+Test time =   0.21 sec
+----------------------------------------------------------
+Test Passed.
+"CaptureRunner" end time: Nov 03 09:06 Hora oficial do Brasil
+"CaptureRunner" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/11 Testing: AudioMetrics
+8/11 Test: AudioMetrics
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_audio_metrics.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"AudioMetrics" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+Running test_audio_metrics...
+test_audio_metrics: 26/26 passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"AudioMetrics" end time: Nov 03 09:06 Hora oficial do Brasil
+"AudioMetrics" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/11 Testing: AVSync
+9/11 Test: AVSync
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_av_sync.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"AVSync" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+Running test_av_sync...
+test_av_sync: 18/18 passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"AVSync" end time: Nov 03 09:06 Hora oficial do Brasil
+"AVSync" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/11 Testing: AudioEnumerator
+10/11 Test: AudioEnumerator
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_audio_enumerator.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"AudioEnumerator" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+Running test_audio_enumerator...
+test_audio_enumerator: 16/16 passed
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"AudioEnumerator" end time: Nov 03 09:06 Hora oficial do Brasil
+"AudioEnumerator" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/11 Testing: VirtualCameraSource
+11/11 Test: VirtualCameraSource
+Command: "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests/test_virtual_camera_source.exe"
+Directory: C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5-release/tests
+"VirtualCameraSource" start time: Nov 03 09:06 Hora oficial do Brasil
+Output:
+----------------------------------------------------------
+Synthetic Media Foundation source passed its contract checks
+<end of output>
+Test time =   0.14 sec
+----------------------------------------------------------
+Test Passed.
+"VirtualCameraSource" end time: Nov 03 09:06 Hora oficial do Brasil
+"VirtualCameraSource" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 03 09:06 Hora oficial do Brasil

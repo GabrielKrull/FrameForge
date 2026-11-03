@@ -1,0 +1,404 @@
+[1/3] Building CXX object CMakeFiles\frameforge_vcam_source.dir\src\virtual_camera\SyntheticMediaSource.cpp.obj
+Observação: incluindo arquivo: C:\Users\Gabriel\Documents\GitHub\FrameForge\src\virtual_camera/VirtualCameraSource.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\string.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\sal.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\concurrencysal.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vadefs.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_memory.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_memcpy_s.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\errno.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime_string.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wstring.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\windows.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winapifamily.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winpackagefamily.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\sdkddkver.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\excpt.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\stdarg.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\windef.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\minwindef.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings_strict.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\specstrings_undef.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\driverspecs.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\sdv_driverspecs.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnt.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\ctype.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wctype.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\kernelspecs.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\basetsd.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\apiset.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ktmtypes.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winbase.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\apisetcconv.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\minwinbase.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\apiquery2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processenv.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fileapifromapp.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fileapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\debugapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\utilapiset.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\handleapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\errhandlingapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\fibersapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\namedpipeapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\profileapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\heapapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ioapiset.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\synchapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\interlockedapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processthreadsapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\sysinfoapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\memoryapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\enclaveapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\threadpoollegacyapiset.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\threadpoolapiset.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\jobapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\jobapi2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wow64apiset.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\libloaderapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\securitybaseapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\namespaceapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\systemtopologyapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\processtopologyapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\securityappcontainer.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\realtimeapiset.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winerror.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\timezoneapi.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wingdi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack4.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winuser.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\tvout.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnls.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\datetimeapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\stringapiset.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnls.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincon.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincontypes.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\consoleapi3.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winver.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\verrsrc.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winreg.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\reason.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winnetwk.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wnnc.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\cderr.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dde.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ddeml.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dlgs.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\lzexpand.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsystem.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mciapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmiscapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmiscapi2.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\playsoundapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmeapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\timeapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\joystickapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mmsyscom.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\nb30.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpc.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcdce.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcdcep.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\rpcnsi.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcnterr.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcasync.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\shellapi.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winperf.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winsock.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\inaddr.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\wincrypt.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\bcrypt.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ncrypt.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\dpapi.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winefs.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winscard.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wtypes.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcndr.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\rpcnsip.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\rpcsal.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\wtypesbase.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winioctl.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\winsmcrd.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winspool.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\prsht.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ole2.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objbase.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\combaseapi.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\stdlib.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_malloc.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_search.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\stddef.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wstdlib.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\limits.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\unknwnbase.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objidlbase.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\guiddef.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\cguid.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\coml2api.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\objidl.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\unknwn.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propidlbase.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oaidl.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\urlmon.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oleidl.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\servprov.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\msxml.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propidl.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\oleauto.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\commdlg.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\prsht.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\stralign.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\winsvc.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mcx.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\imm.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ime_cmodes.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mfapi.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mfobjects.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propsys.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\ocidl.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\shtypes.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\StructuredQueryCondition.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\propkeydef.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mediaobj.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\mmreg.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\avrt.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\dxgiformat.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mferror.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mfidl.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\mftransform.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ks.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ksmedia.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack1.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ksproxy.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\ksmedia.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\client.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\weakreference.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\inspectable.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\hstring.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\roapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\activation.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\def.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\internal.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\crtdbg.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime_new_debug.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime_new.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\implements.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\WinString.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\new.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\crtdefs.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\intrin.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\intrin0.inl.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\setjmp.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\immintrin.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\wmmintrin.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\nmmintrin.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\smmintrin.h
+Observação: incluindo arquivo:        C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\tmmintrin.h
+Observação: incluindo arquivo:         C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\pmmintrin.h
+Observação: incluindo arquivo:          C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\emmintrin.h
+Observação: incluindo arquivo:           C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xmmintrin.h
+Observação: incluindo arquivo:            C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\mmintrin.h
+Observação: incluindo arquivo:            C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\malloc.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\zmmintrin.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\ammintrin.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\roerrorapi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\um\restrictedErrorInfo.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\module.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\ftm.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\wrappers\corewrappers.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\intsafe.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\wrl\event.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\winrt\eventtoken.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\pshpack8.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\shared\poppack.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\algorithm
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\yvals_core.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xkeycheck.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_heap_algorithms.hpp
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xutility
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\yvals.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_doom_core.hpp
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\crtdefs.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\use_ansi.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_iter_core.hpp
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\utility
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\initializer_list
+Observação: incluindo arquivo:       C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cstddef
+Observação: incluindo arquivo:        C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xtr1common
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\type_traits
+Observação: incluindo arquivo:       C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cstdint
+Observação: incluindo arquivo:        C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\stdint.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\compare
+Observação: incluindo arquivo:       C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\concepts
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\climits
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cstdlib
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\math.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_math.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cstring
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cwchar
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cstdio
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\stdio.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wstdio.h
+Observação: incluindo arquivo:        C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_stdio_config.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\wchar.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wconio.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wdirect.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wio.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_share.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wprocess.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_wtime.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\sys/stat.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\sys/types.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_int128.hpp
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_bit_utils.hpp
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\intrin0.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\limits
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cfloat
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\float.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_minmax.hpp
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xmemory
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\new
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\exception
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime_exception.h
+Observação: incluindo arquivo:      C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\eh.h
+Observação: incluindo arquivo:       C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_terminate.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xatomic.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\tuple
+Observação: incluindo arquivo: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\atomic
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xthreads.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_threads_core.hpp
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xtimec.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\ctime
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\time.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xatomic_wait.h
+Observação: incluindo arquivo: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\iterator
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\iosfwd
+Observação: incluindo arquivo: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\mutex
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_chrono.hpp
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\ratio
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\system_error
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_system_error_abi.hpp
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cerrno
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\stdexcept
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xstring
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_sanitizer_annotate_container.hpp
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\__msvc_string_view.hpp
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xpolymorphic_allocator.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xcall_once.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\xerrc.h
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\thread
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\memory
+Observação: incluindo arquivo:    C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\typeinfo
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime_typeinfo.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\process.h
+Observação: incluindo arquivo:    C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\corecrt_startup.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt\math.h
+Observação: incluindo arquivo:     C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\vcruntime_startup.h
+Observação: incluindo arquivo:   C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\stop_token
+Observação: incluindo arquivo: C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\string
+Observação: incluindo arquivo:  C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Tools\MSVC\14.51.36231\include\cctype
+[2/3] Linking CXX shared library tests\FrameForgeVirtualCameraSource.dll
