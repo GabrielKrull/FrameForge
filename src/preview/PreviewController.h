@@ -10,6 +10,8 @@
 
 #include <atomic>
 #include <cstdint>
+#include <functional>
+#include <optional>
 #include <string>
 #include <thread>
 
@@ -55,11 +57,19 @@ struct PreviewStats {
 // ============================================================
 class PreviewController {
 public:
+    using UiInitializeCallback = std::function<HRESULT(
+        D3D11Renderer&, HWND)>;
+    using UiFrameCallback = std::function<HRESULT(
+        D3D11Renderer&, bool, const TelemetrySnapshot&, const FrameStats&)>;
+    using UiShutdownCallback = std::function<void()>;
+    using WindowMessageCallback = PreviewWindow::MessageCallback;
+
     PreviewController(CaptureRunner& runner,
                       Telemetry& telemetry,
                       double durationSec,
                       double expectedFPS,
-                      std::size_t queueCapacity = 3);
+                      std::size_t queueCapacity = 3,
+                      bool verticalSync = true);
 
     PreviewController(const PreviewController&) = delete;
     PreviewController& operator=(const PreviewController&) = delete;
@@ -77,6 +87,29 @@ public:
     // Stop capture and tear down graphics/window resources. Idempotent.
     void Stop();
 
+    // Capture controls used by the configurable preview. The window, renderer
+    // and bounded queue remain alive while a capture session is stopped or
+    // replaced. Callbacks always execute on the UI thread.
+    void StopCapture();
+    void StartCapture();
+    void RestartCapture(CaptureRunner& runner, double expectedFPS);
+    void SetVerticalSync(bool enabled) { m_verticalSync = enabled; }
+    HRESULT OpenFullscreen();
+    void CloseFullscreen();
+    void SetCloseWindowWhenCaptureEnds(bool closeWindow) {
+        m_closeWindowWhenCaptureEnds = closeWindow;
+    }
+
+    void SetUiCallbacks(UiInitializeCallback initialize,
+                        UiFrameCallback render,
+                        UiShutdownCallback shutdown,
+                        WindowMessageCallback message = {});
+
+    bool IsCaptureRunning() const { return m_captureThreadActive.load(); }
+    D3D11Renderer& Renderer() { return m_renderer; }
+    HWND WindowHandle() const { return m_window.Handle(); }
+    FrameStats FrameMetrics() const { return m_metrics.ComputeStats(); }
+
     PreviewStats GetStats() const;
 
     // Optional observer tapped on each frame received by the capture thread
@@ -88,18 +121,23 @@ private:
     void CaptureThreadFunc();
     void UpdateWindowTitle(double elapsedSec);
 
-    CaptureRunner& m_runner;
+    CaptureRunner* m_runner;
     Telemetry&     m_telemetry;
     double         m_durationSec;
     double         m_expectedFPS;
+    bool           m_verticalSync;
 
     FrameQueue     m_queue;
     Metrics        m_metrics;
 
     PreviewWindow  m_window;
     D3D11Renderer  m_renderer;
+    PreviewWindow  m_fullscreenWindow;
+    D3D11Renderer  m_fullscreenRenderer;
 
     std::atomic_bool m_stop{ false };
+    std::atomic_bool m_captureStop{ false };
+    std::atomic_bool m_captureThreadActive{ false };
     std::atomic<HWND> m_windowHandle{ nullptr };
     std::thread      m_captureThread;
     bool             m_started = false;
@@ -114,8 +152,16 @@ private:
     std::string m_lastTitleText;
 
     // Capture-thread result (read after join)
-    HRESULT m_captureResult = S_OK;
+    std::atomic<HRESULT> m_captureResult{ S_OK };
     std::function<void(const Frame&)> m_frameObserver;
+    UiInitializeCallback m_uiInitialize;
+    UiFrameCallback m_uiRender;
+    UiShutdownCallback m_uiShutdown;
+    WindowMessageCallback m_windowMessage;
+    std::optional<Frame> m_latestFrame;
+    bool m_closeWindowWhenCaptureEnds = true;
+    TelemetrySnapshot m_cachedTelemetry;
+    FrameStats m_cachedFrameStats;
 };
 
 } // namespace frameforge

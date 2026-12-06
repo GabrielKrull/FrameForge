@@ -47,6 +47,13 @@ LRESULT CALLBACK PreviewWindow::WndProc(
     PreviewWindow* self = reinterpret_cast<PreviewWindow*>(
         GetWindowLongPtrW(hwnd, GWLP_USERDATA));
 
+    if (self && self->m_messageCallback) {
+        LRESULT result = 0;
+        if (self->m_messageCallback(hwnd, message, wParam, lParam, result)) {
+            return result;
+        }
+    }
+
     switch (message) {
     case WM_NCCREATE: {
         auto* create = reinterpret_cast<CREATESTRUCTW*>(lParam);
@@ -72,7 +79,10 @@ LRESULT CALLBACK PreviewWindow::WndProc(
         }
         break;
     case WM_DESTROY:
-        PostQuitMessage(0);
+        if (self) {
+            self->m_hwnd = nullptr;
+            if (self->m_postQuitMessageOnDestroy) PostQuitMessage(0);
+        }
         return 0;
     default:
         break;
@@ -129,8 +139,36 @@ HRESULT PreviewWindow::Create(
     return S_OK;
 }
 
+HRESULT PreviewWindow::CreateFullscreen(const wchar_t* title, const RECT& bounds) {
+    if (m_hwnd) return S_OK;
+    if (!EnsureWindowClass()) return E_FAIL;
+
+    HWND hwnd = CreateWindowExW(
+        WS_EX_APPWINDOW,
+        kWindowClassName,
+        title ? title : L"FrameForge - Tela cheia",
+        WS_POPUP,
+        bounds.left, bounds.top,
+        bounds.right - bounds.left, bounds.bottom - bounds.top,
+        nullptr, nullptr, GetModuleHandleW(nullptr), this);
+    if (!hwnd) {
+        Logger::Global().Error("PreviewWindow",
+            std::format("CreateWindowExW fullscreen failed (error {})", GetLastError()));
+        return HRESULT_FROM_WIN32(GetLastError());
+    }
+
+    m_hwnd = hwnd;
+    ShowWindow(m_hwnd, SW_SHOW);
+    UpdateWindow(m_hwnd);
+    return S_OK;
+}
+
 void PreviewWindow::SetResizeCallback(ResizeCallback callback) {
     m_resizeCallback = std::move(callback);
+}
+
+void PreviewWindow::SetMessageCallback(MessageCallback callback) {
+    m_messageCallback = std::move(callback);
 }
 
 void PreviewWindow::SetTitle(const wchar_t* title) {

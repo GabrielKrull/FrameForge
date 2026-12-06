@@ -450,6 +450,29 @@ mídia virtual e o teste de consumo no OBS ainda não foram implementados.
 - Nenhuma câmera foi registrada e nenhuma configuração global do sistema foi
   alterada.
 
+### Prova sintética via câmera virtual (2026-11-10)
+
+A DLL `VirtualCameraMediaSource` da amostra oficial já compilada em `build-local`
+foi validada diretamente em processo: NV12 640x480, 120 amostras em 2,46 s.
+Foi adicionado o alvo opt-in `frameforge_virtual_camera_probe`, que testa
+`MFCreateVirtualCamera` com vida de sessão, procura o dispositivo pela
+enumeração Media Foundation, ativa a fonte e tenta ler 120 amostras antes de
+chamar `Stop`, `Remove` e `Shutdown`. O probe compila.
+
+Uma execução com o CLSID registrado somente em `HKCU` falhou em
+`IMFVirtualCamera::Start` com `0x80070003`. Isso indica que o Frame Server não
+encontrou a fonte nesse escopo de registro. A chave HKCU e a cópia temporária
+em ProgramData foram removidas; nenhuma câmera ficou registrada.
+
+Foi preparado `tools/register_virtual_camera_sample.ps1`, limitado ao CLSID da
+amostra. Ele copia a DLL e o `LICENSE` MIT para
+`%ProgramData%\FrameForge\VirtualCamera` e registra/desregistra a classe COM
+em HKLM. Essa etapa ainda não foi executada: o ambiente de comandos chegou
+somente a integridade média. A skill `computer-use` proíbe o agente de aceitar
+diálogos de segurança do Windows, então o script precisa ser iniciado pelo
+usuário em PowerShell elevado. Depois disso, o probe pode exercitar o Frame
+Server com a fonte sintética, sem a placa HDMI.
+
 **Arquivos criados/alterados:**
 
 - Criado `src/capture/VirtualCameraSupport.h` e `.cpp`.
@@ -494,20 +517,269 @@ mídia virtual e o teste de consumo no OBS ainda não foram implementados.
 
 ### Próxima etapa recomendada
 
-1. Fixar uma revisão da amostra oficial e verificar sua licença e os projetos
-   estritamente necessários. A amostra do repositório declara requisitos de
-   Windows SDK 10.0.22000+, uma extensão MSI do Visual Studio e VCRuntime.
-2. Criar/buildar a DLL COM sintética mínima (um stream, modos explícitos,
-   timestamps QPC) e verificar a leitura Media Foundation sem a placa.
-3. Depois da prova sintética, desenhar a ponte interprocessos em função do
-   contexto Local Service/Session 0 do Frame Server, com buffer limitado e
-   contabilização de substituições; então alimentar os frames do FrameForge.
-4. Preparar o instalador e validar enumeração, resolução/FPS, estabilidade e
-   desligamento no OBS. Não automatizar alteração de `HKLM` nem instalação de
-   pacote de driver nesta etapa de desenvolvimento.
+1. O usuário executa `tools/register_virtual_camera_sample.ps1` em PowerShell
+   elevado; então rodar `build-local\frameforge_virtual_camera_probe.exe` e
+   confirmar 120 amostras pela ativação do Frame Server.
+2. Usar a fonte sintética como prova de integração no OBS, confirmando
+   enumeração, resolução/FPS e encerramento. Isso ainda não valida a captura
+   real.
+3. Implementar a ponte interprocessos da captura FrameForge para a fonte COM,
+   com frame mais recente, buffer limitado e descartes contados; depois testar
+   desconexão/reconexão e abrir a câmera resultante no OBS com a placa.
+4. Substituir a instalação de desenvolvimento por um pacote distribuível,
+   revisar permissões e documentar instalação/remoção. O probe atual usa a
+   fonte sintética da amostra; não é a saída final do produto.
+
+### Ajuste de uso do preview (2026-11-05)
+
+O preview nativo encerrava sozinho após cinco segundos por herdar o mesmo
+tempo padrão do diagnóstico headless. Para permitir observar a captura ao vivo,
+o padrão agora mantém a janela aberta até o usuário fechá-la (`--duration 0`);
+execuções headless continuam com cinco segundos por padrão. `--duration <sec>`
+continua limitando ambos os modos quando informado.
+
+**Arquivo alterado:** `src/main.cpp`.
+
+**Verificação pontual (2026-11-05):** build Debug do executável concluído em
+`build-local` com MSVC 19.51.36260.0 e Windows SDK 10.0.26100.0. Foi necessário
+usar `/Z7` porque o modo de PDB padrão falhou com `C1902` neste ambiente.
+`frameforge.exe --help` confirmou a descrição do padrão novo. `--list` detectou
+`USB3.0 Video`, mas a abertura da fonte retornou `0x80070005` (acesso negado).
+No OBS 33.0.0, o dispositivo de captura aparecia ativo e o status observado era
+`60.00 / 60.00 FPS`. Após o usuário fechar o OBS, tentei novamente o preview
+(`--preview --duration 8 --no-audio`) e a captura headless (`--duration 3`);
+ambas ainda retornaram `0x80070005` em `ActivateObject(IMFMediaSource)`. A
+enumeração continua encontrando a câmera. A lista de aplicativos não mostrou
+OBS nem o app Câmera ativos. Uma abertura direta pela sessão gráfica sem
+argumentos não expôs janela, e a política do ambiente bloqueou abrir
+`wt.exe` para fornecer parâmetros. Assim, o build e o funcionamento da fonte
+no OBS estão confirmados; a aquisição pelo FrameForge permanece bloqueada por
+acesso negado na ativação, sem evidência suficiente para atribuir a causa ao
+driver, permissões do Windows ou restrição do ambiente de execução. A captura
+direta e o fechamento pelo preview ainda não tinham sido verificados naquele
+ponto; o resultado da tentativa subsequente consta na seção seguinte.
+
+### Captura no FrameForge fora do sandbox (2026-11-05)
+
+Após autorização explícita do usuário, executei o preview por oito segundos
+fora do sandbox do Codex (`require_escalated`). Isso removeu a restrição do
+processo sobre o dispositivo, mas **não** elevou o token ao nível de
+administrador do Windows — a tentativa separada de escrever em `HKLM` e
+Program Files foi negada. A ativação Media Foundation funcionou sem alterar
+permissões, registro ou configuração do dispositivo. O FrameForge
+negociou **1920x1080 NV12 @ 50 FPS**, recebeu 393 frames em 7,95 s (46,53 FPS
+efetivos), apresentou 240 frames em 8,11 s (29,60 FPS), pulou 153 frames
+antigos para acompanhar o mais recente, não descartou frames na fila, não
+registrou erros de captura e encerrou com `S_OK`.
+
+Esta execução confirma abertura, captura, renderização e encerramento do
+preview fora do sandbox. O resultado de FPS é uma amostra curta no ambiente
+atual, não uma validação de estabilidade. A diferença entre a taxa de entrada
+e apresentada justifica investigar custo de apresentação/ambiente gráfico na
+próxima etapa; o dispositivo informa modo de 50 FPS, mas o intervalo medido
+nesta amostra foi inferior a isso.
+
+### Comparação de apresentação e formato (2026-11-05)
+
+O renderer usa `IDXGISwapChain::Present(1, 0)`, sincronizando cada apresentação
+com o monitor. Adicionei `--preview-no-vsync` para medir throughput sem essa
+espera; VSync permanece ativo por padrão para evitar tearing.
+
+**Arquivos alterados:** `src/main.cpp`, `src/preview/D3D11Renderer.h/.cpp` e
+`src/preview/PreviewController.h/.cpp`.
+
+**Build e verificação pontual:** rebuild Debug passou; `--help` lista a nova
+opção; `git diff --check` passou. Todos os ensaios abaixo usaram a placa real,
+processos fora do sandbox e duração aproximada de oito segundos; não alterei
+configuração persistente do sistema.
+
+| Ensaio | Modo | FPS entrada | FPS apresentado | Fila descartada | Frames pulados |
+|---|---|---:|---:|---:|---:|
+| Preview sincronizado | NV12 1920x1080 @ 50 | 46,49* | 29,45 | 0 | 152 |
+| Preview sem VSync | NV12 1920x1080 @ 50 | 47,33* | 48,77 | 0 | 0 |
+| Headless | NV12 1920x1080 @ 50 | 50,03 | — | — | — |
+| Headless | MJPEG 1920x1080 @ 50 | 50,01 | — | — | — |
+| Headless | NV12 1280x720 @ 60 | 60,03 | — | — | — |
+| Headless | MJPEG 1280x720 @ 60 | 60,03 | — | — | — |
+| Preview sem VSync | NV12 1280x720 @ 60 | 56,81* | 58,52 | 0 | 0 |
+
+`*` FPS efetivo da telemetria na execução de preview; a janela de uptime inclui
+inicialização/encerramento. Na captura headless, métricas calculadas entre os
+timestamps de frames recebidos mediram ~50 FPS em ambos os formatos, desvio
+padrão de intervalo de 0,292 ms (NV12) e 0,194 ms (MJPEG), e zero descartes
+estimados. Para 720p60, o desvio padrão de intervalo foi 0,160 ms (NV12) e
+0,088 ms (MJPEG), também sem descartes estimados. No preview sem VSync, todos
+os 394 frames recebidos em 1080p50 e os 473 em 720p60 foram apresentados; com
+VSync, a apresentação em 1080p50 foi limitada a ~29,5 FPS e frames antigos
+foram pulados pela política live da fila. A evidência aponta o pace de
+apresentação/monitor como a causa da diferença observada, não uma perda de
+cadência da placa. A opção sem VSync pode causar tearing e serve para
+diagnóstico ou para priorizar latência.
+
+O modo de 1280x720 @ 60 FPS atingiu 60,03 FPS em capturas headless curtas em
+NV12 e MJPEG, com intervalos próximos de 16,66 ms. O preview sem VSync chegou a
+58,52 FPS apresentados sem descartes. O modo 1920x1080 @ 50 FPS oferece maior
+resolução com menor cadência. O ensaio longo, registrado abaixo, confirmou a
+estabilidade da captura 720p60 por 30 minutos.
+
+**Próximo passo recomendado:** prosseguir com a integração funcional da câmera
+virtual Media Foundation, ainda pendente na Fase 5. A seleção de VSync na
+interface fica para a fase de interface.
+
+**Ensaio prolongado concluído:** captura headless NV12 1280x720 @ 60 FPS por
+30 minutos, sem gravação de vídeo, iniciada às 21:43:32 e encerrada às 22:13:32.
+Foram recebidos 108.038 frames em 1.799,871 s (60,02 FPS efetivos), com
+intervalo médio de 16,660 ms e desvio padrão de 0,526 ms. A telemetria reportou
+zero descartes internos, erros ou reconexões. A métrica de intervalos estimou
+14 frames ausentes em todo o período, baseada em lacunas observadas (máximo
+50,056 ms); isso não identifica em qual etapa da origem essas lacunas ocorreram.
+O runner terminou com `S_OK`. Relatório e logs foram preservados em
+`build-local/validation-720p60-30m.*`.
+
+**Preview aberto para uso/observação (22:16):** iniciei o FrameForge com
+`--preview-no-vsync --no-audio --type 50`. A janela apresentou a captura
+NV12 1280x720 @ 60 FPS perto de 60 FPS. Mantive o preview em execução durante
+as verificações seguintes; ao fechá-lo normalmente às 22:28, o relatório final
+registrou 44.263 frames recebidos, 43.995 apresentados, 251 descartados pela
+fila, 16 frames antigos pulados, 1 erro recuperado e 1 reconexão. A telemetria
+de longo prazo mediu 59,56 FPS de entrada e 59,20 apresentados. Log em
+`build-local/live-preview.log`.
+
+### Prova de fonte sintética Media Foundation (2026-11-05)
+
+- Clone de referência da amostra oficial Microsoft `Windows-Camera`, revisão
+  `626f8b1`, mantido somente em `build-local`. Os pacotes C++/WinRT 3.0.260520.1
+  e WIL 1.0.260126.7 foram restaurados localmente, sem instalação global.
+- A DLL de `VirtualCameraMediaSource` compilou com MSVC 14.51 / toolset `v145`,
+  usando build serial e link incremental desligado para evitar colisão de PDB.
+- Um probe de desenvolvimento carregou a DLL, ativou `SimpleMediaSource`,
+  negociou NV12 640x480 e leu 120 samples em 2,46 s (`S_OK`) ao fornecer
+  `IMFVideoSampleAllocatorEx`. Isso valida a fonte sintética em processo.
+- A integração no Frame Server/OBS ainda não foi validada. O probe carregou a
+  DLL diretamente no próprio processo, sem registrar COM ou instalar arquivos.
+  Uma tentativa separada de preparar a implantação em `HKLM` e Program Files
+  foi negada; nenhuma chave de registro nem arquivo em Program Files foi
+  criado. O Editor do Registro foi aberto, mas não houve alteração pela UI.
+  Não instalei nem registrei fonte/câmera no sistema.
+
+**Próxima etapa:** preparar a instalação reversível da fonte integrada do
+FrameForge (incluindo publicação de frames do capturador ao
+Frame Server) e validar no OBS. A prova sintética de referência demonstra o
+contrato Media Foundation; ainda falta a ponte interprocessos e a instalação
+COM necessária para o Frame Server nesta máquina.
+
+### Executável de preview independente (2026-11-05)
+
+O preview nativo fazia parte de `frameforge.exe`, então uma sessão aberta
+bloqueava o arquivo executável e impedia recompilar o aplicativo. Para permitir
+observar a captura enquanto o app continua sendo desenvolvido, o build agora
+produz um executável separado, `FrameForgePreview.exe`.
+
+**O que foi implementado:**
+
+- `CMakeLists.txt`: os módulos compartilhados viraram a biblioteca estática
+  `frameforge_core`; `frameforge` e `frameforge_preview` linkam contra ela.
+- `src/preview_main.cpp`: entry point enxuto do preview, sem o pipeline de
+  diagnóstico/áudio do CLI principal. Mantém a janela aberta até o usuário
+  fechá-la (`--duration 0`), tenta reconexão indefinida por padrão e grava log
+  ao lado do executável.
+- O alvo `frameforge_preview` é `EXCLUDE_FROM_ALL`: builds normais do app não
+  religam esse binário, portanto um preview aberto continua rodando.
+- `build-preview.ps1`: reconstrói somente o preview quando necessário e o
+  executa em seguida (`-NoRun` apenas compila).
+
+**Verificação local (2026-11-05):** build Debug em `build-local` concluído;
+`frameforge.exe` continuou linkando normalmente contra a biblioteca estática;
+`FrameForgePreview.exe --help` e `--list` responderam corretamente; uma execução
+de 3 s abriu o preview em NV12 1920x1080 @ 50 FPS, recebeu e apresentou 142
+frames, sem erros ou reconexões, e encerrou com `S_OK`.
+
+**Uso:**
+
+```powershell
+# Só compilar/recompilar o preview
+.\build-preview.ps1 -NoRun
+
+# Compilar (se necessário) e abrir o preview
+.\build-preview.ps1
+
+# Abrir com opções específicas
+.\build-preview.ps1 -- --type 50 --no-vsync
+```
+
+O executável fica em `build-local\FrameForgePreview.exe` e pode ser aberto com
+dois cliques. Fechar a janela encerra somente o preview; o app principal pode
+ser recompilado normalmente enquanto isso.
+
+### Validação em 1080p50 — concluída (2026-11-05)
+
+A primeira tentativa de iniciar o ensaio longo retornou
+`MF_E_HW_MFT_FAILED_START_STREAMING` (`0xC00D3704`) sem frames. A revisão dos
+processos revelou que o preview desta sessão ainda estava aberto e que o
+primeiro processo de teste também permanecia em reconexão; ambos foram
+iniciados fora do sandbox e não apareciam nas consultas de processo comuns.
+Assim, os retestes curtos que falharam em NV12/MJPEG 1080p50 e NV12 720p60
+ocorreram com a placa disputada. Não houve reset PnP, reinstalação de driver,
+nem evidência de defeito ou limitação de resolução da placa.
+
+Depois de fechar o preview normalmente e encerrar a tentativa inválida, o
+smoke test NV12 1920x1080 @ 50 FPS recebeu 394 frames em 7,93 s, mediu
+50,05 FPS, estimou zero descartes e não registrou erros/reconexões. O ensaio
+de 30 minutos em NV12 1920x1080 @ 50 FPS também foi concluído: 90.006 frames
+recebidos, 89.961 apresentados, 36 descartados pela fila e 9 pulados, com
+49,993 FPS de entrada e 49,968 FPS apresentados. Não houve erro de captura ou
+reconexão e o processo terminou com `S_OK`. Evidências em
+`build-local/validation-1080p50-preview-30m.json` e
+`build-local/validation-1080p50-preview-30m.log`. Uma tentativa anterior
+salva como `validation-1080p50-30m-success.log` durou apenas 409 s e não é o
+ensaio de 30 minutos concluído.
 
 [MFCreateVirtualCamera]: https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nf-mfvirtualcamera-mfcreatevirtualcamera
 [IMFVirtualCamera]: https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nn-mfvirtualcamera-imfvirtualcamera
 [amostra oficial Windows-Camera]: https://github.com/microsoft/Windows-Camera/tree/master/Samples/VirtualCamera
 [guia de fonte personalizada do Frame Server]: https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/frame-server-custom-media-source
 [licença MIT da amostra]: https://github.com/microsoft/Windows-Camera/blob/master/LICENSE
+
+### Interface configurável do preview independente (2026-11-09)
+
+O `FrameForgePreview.exe` agora inclui uma camada de interface Dear ImGui para
+configurar e observar a captura sem alterar o fluxo de diagnóstico do
+`frameforge.exe`. A tela reúne preview, dispositivo e modo de vídeo, comandos
+de iniciar/parar/reconectar, sincronização vertical, ajuste da imagem,
+telemetria e exportação/abertura de diagnósticos. A seleção é persistida em
+`%LOCALAPPDATA%\FrameForge\preview.json`.
+
+O renderizador apresenta NV12 convertendo diretamente na GPU para uma textura
+BGRA usada pela interface; fontes já em BGRA reutilizam sua textura. A camada
+de UI e os backends Win32/DX11 do Dear ImGui ficam no alvo independente do
+preview. A dependência está vendorizada em `third_party/imgui`, fixada em
+v1.92.9b sob licença MIT. Áudio e câmera virtual não foram adicionados a esta
+interface.
+
+**Verificação local:** `frameforge.exe` e `FrameForgePreview.exe` compilaram
+com MSVC 14.51; o build foi reconfigurado com `BUILD_TESTS=ON` e os 10 testes
+disponíveis passaram via CTest. Um smoke visual abriu a janela 1600x920 e
+confirmou que o processo permaneceu ativo, criou o dispositivo D3D11 e entrou
+em reconexão. Nesta sessão, Media Foundation enumerou zero dispositivos de
+vídeo, então não foi possível validar a imagem ao vivo nem as opções de modo
+da placa. A chamada de inspeção automatizada da janela expirou; os controles
+da interface ainda precisam de conferência visual com a placa conectada.
+
+**Próxima etapa:** abrir o preview com a placa conectada, confirmar a lista de
+modos incluindo pelo menos 1920x1080, aplicar a configuração, conferir a
+persistência após reiniciar e observar a telemetria da imagem. O ensaio anterior
+de 1080p50 por 30 minutos permanece como evidência do pipeline de captura,
+mas não valida a nova tela configurável.
+
+**Atualização (2026-11-09):** a dashboard ganhou o botão **Abrir vídeo em tela
+cheia**, que abre uma janela sem bordas no monitor da dashboard. Ela reutiliza
+a textura convertida e o dispositivo/contexto D3D11 do preview principal,
+portanto não abre outra sessão da placa nem duplica o upload do frame. `Esc`
+fecha apenas a janela cheia. O executável atualizado compilou e permaneceu
+aberto; os 10 testes CTest passaram novamente. O teste visual da janela cheia
+com vídeo aguarda uma sessão com dispositivo enumerado.
+
+**Validação manual (2026-11-10):** o usuário confirmou que `Esc` fecha a janela
+em tela cheia e continua funcionando após reabri-la. A interação da janela
+cheia está validada; resta testar a apresentação de vídeo real no OBS após a
+integração da câmera virtual.

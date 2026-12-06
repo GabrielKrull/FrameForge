@@ -16,6 +16,8 @@ namespace frameforge {
 class PreviewWindow {
 public:
     using ResizeCallback = std::function<void(UINT, UINT)>;
+    using MessageCallback = std::function<bool(
+        HWND, UINT, WPARAM, LPARAM, LRESULT&)>;
 
     PreviewWindow() = default;
     ~PreviewWindow();
@@ -26,9 +28,14 @@ public:
     // Create the window. Must be called from the thread that will
     // pump messages (normally the main thread).
     HRESULT Create(const wchar_t* title, int clientWidth, int clientHeight);
+    HRESULT CreateFullscreen(const wchar_t* title, const RECT& bounds);
 
     // Notified whenever the client area changes (WM_SIZE).
     void SetResizeCallback(ResizeCallback callback);
+    void SetMessageCallback(MessageCallback callback);
+    void SetPostQuitMessageOnDestroy(bool enabled) {
+        m_postQuitMessageOnDestroy = enabled;
+    }
 
     // Update the window caption (UI thread only). No-op when the
     // window is not open.
@@ -51,6 +58,8 @@ public:
 private:
     HWND m_hwnd = nullptr;
     ResizeCallback m_resizeCallback;
+    MessageCallback m_messageCallback;
+    bool m_postQuitMessageOnDestroy = true;
 };
 
 } // namespace frameforge

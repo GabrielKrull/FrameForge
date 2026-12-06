@@ -10,9 +10,10 @@ if(MSVC)
     add_compile_options(/W4 /WX- /utf-8 /permissive-)
 endif()
 
-# === Main executable ===
-add_executable(frameforge
-    src/main.cpp
+# === Shared core ===
+# Everything except the entry point. Both executables link against this
+# library, so the standalone preview build does not duplicate sources.
+set(FRAMEFORGE_CORE_SOURCES
     src/diagnostics/Logger.cpp
     src/diagnostics/Metrics.cpp
     src/diagnostics/Telemetry.cpp
@@ -31,9 +32,9 @@ add_executable(frameforge
     src/audio/AudioRenderer.cpp
 )
 
-target_include_directories(frameforge PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
-
-target_link_libraries(frameforge PRIVATE
+add_library(frameforge_core STATIC ${FRAMEFORGE_CORE_SOURCES})
+target_include_directories(frameforge_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
+target_link_libraries(frameforge_core PUBLIC
     mf
     mfplat
     mfreadwrite
@@ -44,6 +45,62 @@ target_link_libraries(frameforge PRIVATE
     d3d11
     dxgi
     d3dcompiler
+)
+
+# === Main executable ===
+add_executable(frameforge src/main.cpp)
+target_link_libraries(frameforge PRIVATE frameforge_core)
+
+# === Dear ImGui (vendored, MIT, pinned to v1.92.9b) ===
+set(IMGUI_DIR ${CMAKE_CURRENT_SOURCE_DIR}/third_party/imgui)
+add_library(frameforge_imgui STATIC
+    ${IMGUI_DIR}/imgui.cpp
+    ${IMGUI_DIR}/imgui_draw.cpp
+    ${IMGUI_DIR}/imgui_tables.cpp
+    ${IMGUI_DIR}/imgui_widgets.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_win32.cpp
+    ${IMGUI_DIR}/backends/imgui_impl_dx11.cpp
+)
+target_include_directories(frameforge_imgui PUBLIC
+    ${IMGUI_DIR}
+    ${IMGUI_DIR}/backends
+)
+target_link_libraries(frameforge_imgui PUBLIC d3d11 dxgi imm32)
+
+# UI/configuration layer only ships in the independent preview executable.
+add_library(frameforge_preview_ui STATIC
+    src/preview/PreviewSettings.cpp
+    src/preview/PreviewDashboard.cpp
+)
+target_include_directories(frameforge_preview_ui PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+target_link_libraries(frameforge_preview_ui PUBLIC
+    frameforge_core
+    frameforge_imgui
+    shell32
+)
+
+# === Standalone preview executable ===
+# EXCLUDE_FROM_ALL keeps normal builds from relinking this binary while a
+# preview session is open. Build it explicitly with:
+#   cmake --build <dir> --target frameforge_preview
+add_executable(frameforge_preview EXCLUDE_FROM_ALL src/preview_main.cpp)
+set_target_properties(frameforge_preview PROPERTIES OUTPUT_NAME "FrameForgePreview")
+target_link_libraries(frameforge_preview PRIVATE frameforge_preview_ui)
+
+# Session-scoped phase-5 probe. It expects the official Microsoft sample
+# VirtualCameraMediaSource COM class to be installed locally for development.
+add_executable(frameforge_virtual_camera_probe EXCLUDE_FROM_ALL
+    tools/virtual_camera_probe.cpp
+)
+target_link_libraries(frameforge_virtual_camera_probe PRIVATE
+    mf
+    mfplat
+    mfreadwrite
+    mfuuid
+    mfsensorgroup
+    ole32
 )
 
 # === Tests ===

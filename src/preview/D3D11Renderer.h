@@ -36,15 +36,30 @@ public:
 
     // Create device, swap chain and pipeline state for the given window.
     HRESULT Initialize(HWND hwnd, UINT width, UINT height);
+    HRESULT InitializeSharedWindow(HWND hwnd, UINT width, UINT height,
+                                   ID3D11Device* device,
+                                   ID3D11DeviceContext* context);
 
     // Recreate swap-chain buffers after a resize (0x0 is ignored).
     HRESULT Resize(UINT width, UINT height);
 
     // Upload and draw one frame. Present() must be called to display it.
     HRESULT Render(const Frame& frame);
+    HRESULT RenderTexture(ID3D11ShaderResourceView* texture,
+                          UINT frameWidth, UINT frameHeight, bool fill);
 
-    // Present the last rendered content (vsync paced).
-    HRESULT Present();
+    // Upload one frame and convert it to an ImGui-compatible BGRA texture.
+    // NV12 conversion stays on the GPU; the only CPU-to-GPU copies remain the
+    // existing Media Foundation sample uploads.
+    HRESULT UpdateFrameTexture(const Frame& frame);
+    void BeginUiFrame();
+    ID3D11ShaderResourceView* FrameTexture() const;
+    ID3D11Device* Device() const { return m_device.Get(); }
+    ID3D11DeviceContext* Context() const { return m_context.Get(); }
+
+    // Present the last rendered content. Use syncInterval 0 only for
+    // diagnostics where display pacing would hide renderer throughput.
+    HRESULT Present(UINT syncInterval = 1);
 
     // Diagnostic helper: copy the current back buffer to CPU memory as
     // tightly packed BGRA (width * height * 4 bytes). Used by tests to
@@ -89,6 +104,12 @@ private:
     // BGRA texture fallback
     ComPtr<ID3D11Texture2D>            m_textureBgra;
     ComPtr<ID3D11ShaderResourceView>   m_viewBgra;
+
+    // NV12 is converted once on the GPU so Dear ImGui can display it as a
+    // normal image in the resizable preview region.
+    ComPtr<ID3D11Texture2D>            m_frameColorTexture;
+    ComPtr<ID3D11RenderTargetView>     m_frameColorTarget;
+    ComPtr<ID3D11ShaderResourceView>   m_frameColorView;
 
     UINT m_textureWidth  = 0;
     UINT m_textureHeight = 0;

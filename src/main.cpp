@@ -29,10 +29,13 @@ namespace {
 
 struct Options {
     int    deviceIndex = 0;
-    double durationSec = 5.0;
+    // Keep the interactive preview open until the user closes it. Headless
+    // diagnostics retain their short five-second default below.
+    double durationSec = 0.0;
     bool   listOnly    = false;
     bool   verbose     = false;
     bool   preview     = false;
+    bool   previewVSync = true;
     int    mediaTypeIndex = -1; // -1 = auto
 
     // Fase 3: recovery/telemetry
@@ -57,10 +60,11 @@ void PrintUsage() {
         "\n"
         "Usage: frameforge [options]\n"
         "  --device <n>            Device index (default: 0)\n"
-        "  --duration <sec>        Capture duration in seconds (default: 5.0;\n"
-        "                          0 = run until the preview window is closed)\n"
+        "  --duration <sec>        Capture duration in seconds (default: 0 with\n"
+        "                          preview, 5 headless; 0 = until preview closes)\n"
         "  --type <n>              Media type index (default: auto-select)\n"
         "  --preview               Show a native preview window (D3D11)\n"
+        "  --preview-no-vsync      Disable display pacing (diagnostic; may tear)\n"
         "  --virtual-camera-check  Check Windows software virtual camera API support\n"
         "  --list                  List devices and media types, then exit\n"
         "\n"
@@ -100,6 +104,9 @@ Options ParseArgs(int argc, char* argv[]) {
             opts.listOnly = true;
         } else if (arg == "--preview") {
             opts.preview = true;
+        } else if (arg == "--preview-no-vsync") {
+            opts.preview = true;
+            opts.previewVSync = false;
         } else if (arg == "--virtual-camera-check") {
             opts.virtualCameraCheck = true;
         } else if (arg == "--reconnect" && i + 1 < argc) {
@@ -583,7 +590,7 @@ int main(int argc, char* argv[]) {
                       windowWidth, windowHeight);
 
         PreviewController preview(runner, telemetry, opts.durationSec,
-                                  expectedFPS);
+                                  expectedFPS, 3, opts.previewVSync);
         preview.SetFrameObserver([&](const Frame& frame) {
             avSync.RecordVideoFrame(frame.arrivalQpc, frame.timestamp);
         });
@@ -622,10 +629,8 @@ int main(int argc, char* argv[]) {
         return FAILED(stats.captureResult) ? 1 : 0;
     }
 
-    if (opts.durationSec <= 0.0) {
-        std::cerr << "--duration must be greater than 0 without --preview\n";
-        return 1;
-    }
+    const double headlessDurationSec = opts.durationSec > 0.0
+        ? opts.durationSec : 5.0;
 
     // === Headless diagnostics path ===
     Metrics metrics(telemetry.QpcFrequency());
@@ -643,7 +648,7 @@ int main(int argc, char* argv[]) {
         }
     });
 
-    hr = runner.Run(CaptureRunConfig{ opts.durationSec, expectedFPS },
+    hr = runner.Run(CaptureRunConfig{ headlessDurationSec, expectedFPS },
                     metrics,
                     [&](Frame frame) {
                         telemetry.OnFrameReceived();

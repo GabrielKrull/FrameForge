@@ -135,6 +135,46 @@ HRESULT D3D11Renderer::Initialize(HWND hwnd, UINT width, UINT height) {
     return S_OK;
 }
 
+HRESULT D3D11Renderer::InitializeSharedWindow(
+    HWND hwnd, UINT width, UINT height,
+    ID3D11Device* device, ID3D11DeviceContext* context) {
+    Shutdown();
+    if (!hwnd || !device || !context) return E_INVALIDARG;
+
+    m_device = device;
+    m_context = context;
+    ComPtr<IDXGIDevice> dxgiDevice;
+    HRESULT hr = m_device.As(&dxgiDevice);
+    if (FAILED(hr)) return hr;
+    ComPtr<IDXGIAdapter> adapter;
+    hr = dxgiDevice->GetAdapter(&adapter);
+    if (FAILED(hr)) return hr;
+    ComPtr<IDXGIFactory2> factory;
+    hr = adapter->GetParent(IID_PPV_ARGS(&factory));
+    if (FAILED(hr)) return hr;
+
+    DXGI_SWAP_CHAIN_DESC1 desc{};
+    desc.Width = std::max<UINT>(1, width);
+    desc.Height = std::max<UINT>(1, height);
+    desc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+    desc.SampleDesc.Count = 1;
+    desc.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+    desc.BufferCount = 2;
+    desc.Scaling = DXGI_SCALING_STRETCH;
+    desc.SwapEffect = DXGI_SWAP_EFFECT_FLIP_DISCARD;
+    desc.AlphaMode = DXGI_ALPHA_MODE_IGNORE;
+    hr = factory->CreateSwapChainForHwnd(
+        m_device.Get(), hwnd, &desc, nullptr, nullptr, &m_swapChain);
+    if (FAILED(hr)) { Shutdown(); return hr; }
+    factory->MakeWindowAssociation(hwnd, DXGI_MWA_NO_ALT_ENTER);
+    m_backBufferWidth = desc.Width;
+    m_backBufferHeight = desc.Height;
+    hr = CreateRenderTarget();
+    if (SUCCEEDED(hr)) hr = CreatePipeline();
+    if (FAILED(hr)) { Shutdown(); return hr; }
+    return S_OK;
+}
+
 HRESULT D3D11Renderer::CreateDeviceAndSwapChain(
     HWND hwnd, UINT width, UINT height) {
 
@@ -358,6 +398,9 @@ HRESULT D3D11Renderer::EnsureTextures(const Frame& frame) {
     m_textureUV.Reset();
     m_viewBgra.Reset();
     m_textureBgra.Reset();
+    m_frameColorView.Reset();
+    m_frameColorTarget.Reset();
+    m_frameColorTexture.Reset();
 
     HRESULT hr = S_OK;
     if (frame.format == FrameFormat::NV12) {
@@ -374,6 +417,26 @@ HRESULT D3D11Renderer::EnsureTextures(const Frame& frame) {
         hr = CreateDynamicTexture(
             m_device.Get(), width, height, DXGI_FORMAT_B8G8R8A8_UNORM,
             &m_textureBgra, &m_viewBgra);
+        if (FAILED(hr)) return hr;
+    }
+
+    if (frame.format == FrameFormat::NV12) {
+        D3D11_TEXTURE2D_DESC colorDesc{};
+        colorDesc.Width = width;
+        colorDesc.Height = height;
+        colorDesc.MipLevels = 1;
+        colorDesc.ArraySize = 1;
+        colorDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
+        colorDesc.SampleDesc.Count = 1;
+        colorDesc.Usage = D3D11_USAGE_DEFAULT;
+        colorDesc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
+        hr = m_device->CreateTexture2D(&colorDesc, nullptr, &m_frameColorTexture);
+        if (FAILED(hr)) return hr;
+        hr = m_device->CreateRenderTargetView(
+            m_frameColorTexture.Get(), nullptr, &m_frameColorTarget);
+        if (FAILED(hr)) return hr;
+        hr = m_device->CreateShaderResourceView(
+            m_frameColorTexture.Get(), nullptr, &m_frameColorView);
         if (FAILED(hr)) return hr;
     }
 
@@ -462,6 +525,56 @@ HRESULT D3D11Renderer::UploadBgra(const Frame& frame) {
     return S_OK;
 }
 
+HRESULT D3D11Renderer::UpdateFrameTexture(const Frame& frame) {
+    if (!m_context || !m_device) return E_NOT_VALID_STATE;
+    HRESULT hr = EnsureTextures(frame);
+    if (FAILED(hr)) return hr;
+    hr = frame.format == FrameFormat::NV12
+        ? UploadNv12(frame) : UploadBgra(frame);
+    if (FAILED(hr) || frame.format != FrameFormat::NV12) return hr;
+
+    const float clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    m_context->ClearRenderTargetView(m_frameColorTarget.Get(), clearColor);
+    m_context->OMSetRenderTargets(1, m_frameColorTarget.GetAddressOf(), nullptr);
+    D3D11_VIEWPORT viewport{};
+    viewport.Width = static_cast<float>(frame.width);
+    viewport.Height = static_cast<float>(frame.height);
+    viewport.MinDepth = 0.0f;
+    viewport.MaxDepth = 1.0f;
+    m_context->RSSetViewports(1, &viewport);
+    m_context->IASetInputLayout(nullptr);
+    m_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
+    m_context->RSSetState(m_rasterizer.Get());
+    m_context->VSSetShader(m_vertexShader.Get(), nullptr, 0);
+    m_context->PSSetShader(m_nv12PixelShader.Get(), nullptr, 0);
+    ID3D11ShaderResourceView* views[] = { m_viewY.Get(), m_viewUV.Get() };
+    m_context->PSSetShaderResources(0, 2, views);
+    ID3D11SamplerState* samplers[] = { m_sampler.Get() };
+    m_context->PSSetSamplers(0, 1, samplers);
+    m_context->Draw(4, 0);
+    ID3D11ShaderResourceView* nullViews[] = { nullptr, nullptr };
+    m_context->PSSetShaderResources(0, 2, nullViews);
+    return S_OK;
+}
+
+ID3D11ShaderResourceView* D3D11Renderer::FrameTexture() const {
+    return m_textureFormat == FrameFormat::NV12
+        ? m_frameColorView.Get() : m_viewBgra.Get();
+}
+
+void D3D11Renderer::BeginUiFrame() {
+    if (!m_context || !m_renderTarget) return;
+    const float clearColor[4] = { 0.035f, 0.043f, 0.055f, 1.0f };
+    m_context->OMSetRenderTargets(1, m_renderTarget.GetAddressOf(), nullptr);
+    m_context->ClearRenderTargetView(m_renderTarget.Get(), clearColor);
+    D3D11_VIEWPORT viewport{};
+    viewport.Width = static_cast<float>(m_backBufferWidth);
+    viewport.Height = static_cast<float>(m_backBufferHeight);
+    viewport.MinDepth = 0.0f;
+    viewport.MaxDepth = 1.0f;
+    m_context->RSSetViewports(1, &viewport);
+}
+
 HRESULT D3D11Renderer::Render(const Frame& frame) {
     if (!m_swapChain || !m_renderTarget) {
         return E_NOT_VALID_STATE;
@@ -535,12 +648,63 @@ HRESULT D3D11Renderer::Render(const Frame& frame) {
     return S_OK;
 }
 
-HRESULT D3D11Renderer::Present() {
+HRESULT D3D11Renderer::RenderTexture(
+    ID3D11ShaderResourceView* texture,
+    UINT frameWidth, UINT frameHeight, bool fill) {
+    if (!m_swapChain || !m_renderTarget || !texture ||
+        frameWidth == 0 || frameHeight == 0) return E_INVALIDARG;
+
+    const float clearColor[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    m_context->ClearRenderTargetView(m_renderTarget.Get(), clearColor);
+    m_context->OMSetRenderTargets(1, m_renderTarget.GetAddressOf(), nullptr);
+
+    const float windowW = static_cast<float>(m_backBufferWidth);
+    const float windowH = static_cast<float>(m_backBufferHeight);
+    const float frameAspect = static_cast<float>(frameWidth) / frameHeight;
+    const float windowAspect = windowW / windowH;
+    D3D11_VIEWPORT viewport{};
+    viewport.MinDepth = 0.0f;
+    viewport.MaxDepth = 1.0f;
+    if (frameAspect >= windowAspect) {
+        viewport.Width = windowW;
+        viewport.Height = windowW / frameAspect;
+        viewport.TopLeftY = (windowH - viewport.Height) * 0.5f;
+    } else {
+        viewport.Width = windowH * frameAspect;
+        viewport.Height = windowH;
+        viewport.TopLeftX = (windowW - viewport.Width) * 0.5f;
+    }
+    if (fill) {
+        const float scaleX = windowW / viewport.Width;
+        const float scaleY = windowH / viewport.Height;
+        const float scale = scaleX > scaleY ? scaleX : scaleY;
+        viewport.Width *= scale;
+        viewport.Height *= scale;
+        viewport.TopLeftX = (windowW - viewport.Width) * 0.5f;
+        viewport.TopLeftY = (windowH - viewport.Height) * 0.5f;
+    }
+    m_context->RSSetViewports(1, &viewport);
+    m_context->IASetInputLayout(nullptr);
+    m_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP);
+    m_context->RSSetState(m_rasterizer.Get());
+    m_context->VSSetShader(m_vertexShader.Get(), nullptr, 0);
+    m_context->PSSetShader(m_bgraPixelShader.Get(), nullptr, 0);
+    ID3D11ShaderResourceView* views[] = { texture, nullptr };
+    m_context->PSSetShaderResources(0, 2, views);
+    ID3D11SamplerState* samplers[] = { m_sampler.Get() };
+    m_context->PSSetSamplers(0, 1, samplers);
+    m_context->Draw(4, 0);
+    ID3D11ShaderResourceView* nullViews[] = { nullptr, nullptr };
+    m_context->PSSetShaderResources(0, 2, nullViews);
+    return S_OK;
+}
+
+HRESULT D3D11Renderer::Present(UINT syncInterval) {
     if (!m_swapChain) {
         return E_NOT_VALID_STATE;
     }
 
-    HRESULT hr = m_swapChain->Present(1, 0);
+    HRESULT hr = m_swapChain->Present(syncInterval, 0);
     if (hr == DXGI_ERROR_DEVICE_REMOVED || hr == DXGI_ERROR_DEVICE_RESET) {
         Logger::Global().Error("D3D11Renderer",
             std::format("Graphics device lost: {}", HResultToString(hr)));
@@ -606,6 +770,9 @@ void D3D11Renderer::Shutdown() {
     m_textureUV.Reset();
     m_viewBgra.Reset();
     m_textureBgra.Reset();
+    m_frameColorView.Reset();
+    m_frameColorTarget.Reset();
+    m_frameColorTexture.Reset();
 
     m_sampler.Reset();
     m_rasterizer.Reset();
