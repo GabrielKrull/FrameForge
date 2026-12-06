@@ -1,0 +1,12 @@
+Metrics 2 0.00749415
+Logger 2 0.0122047
+FrameQueue 2 0.068735
+CaptureState 2 0.0140013
+ReconnectPolicy 2 0.00918715
+Telemetry 2 0.0160138
+CaptureRunner 2 0.10388
+AudioMetrics 2 0.011106
+AVSync 2 0.00919035
+AudioEnumerator 2 0.0104648
+VirtualCameraSource 2 0.0681233
+---

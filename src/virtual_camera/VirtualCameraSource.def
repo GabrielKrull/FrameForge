@@ -1,0 +1,7 @@
+LIBRARY "FrameForgeVirtualCameraSource"
+EXPORTS
+    DllGetClassObject=FrameForgeDllGetClassObject PRIVATE
+    DllCanUnloadNow=FrameForgeDllCanUnloadNow PRIVATE
+    DllRegisterServer=FrameForgeDllRegisterServer PRIVATE
+    DllUnregisterServer=FrameForgeDllUnregisterServer PRIVATE
+    FrameForgeDllGetClassObject

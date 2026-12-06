@@ -105,3 +105,20 @@ target_link_libraries(test_audio_enumerator PRIVATE
     propsys
 )
 add_test(NAME AudioEnumerator COMMAND test_audio_enumerator)
+
+# Test: synthetic Media Foundation camera source COM contract
+add_executable(test_virtual_camera_source
+    test_virtual_camera_source.cpp
+)
+target_include_directories(test_virtual_camera_source PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src
+)
+target_link_libraries(test_virtual_camera_source PRIVATE
+    frameforge_vcam_source
+    mf
+    mfplat
+    mfreadwrite
+    mfuuid
+    ole32
+)
+add_test(NAME VirtualCameraSource COMMAND test_virtual_camera_source)

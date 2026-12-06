@@ -24,3 +24,5 @@ add_test([=[AVSync]=] "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5
 set_tests_properties([=[AVSync]=] PROPERTIES  _BACKTRACE_TRIPLES "C:/Users/Gabriel/Documents/GitHub/FrameForge/tests/CMakeLists.txt;92;add_test;C:/Users/Gabriel/Documents/GitHub/FrameForge/tests/CMakeLists.txt;0;")
 add_test([=[AudioEnumerator]=] "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5/tests/test_audio_enumerator.exe")
 set_tests_properties([=[AudioEnumerator]=] PROPERTIES  _BACKTRACE_TRIPLES "C:/Users/Gabriel/Documents/GitHub/FrameForge/tests/CMakeLists.txt;107;add_test;C:/Users/Gabriel/Documents/GitHub/FrameForge/tests/CMakeLists.txt;0;")
+add_test([=[VirtualCameraSource]=] "C:/Users/Gabriel/Documents/GitHub/FrameForge/build-phase5/tests/test_virtual_camera_source.exe")
+set_tests_properties([=[VirtualCameraSource]=] PROPERTIES  _BACKTRACE_TRIPLES "C:/Users/Gabriel/Documents/GitHub/FrameForge/tests/CMakeLists.txt;123;add_test;C:/Users/Gabriel/Documents/GitHub/FrameForge/tests/CMakeLists.txt;0;")

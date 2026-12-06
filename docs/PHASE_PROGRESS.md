@@ -400,10 +400,10 @@ Avançar para a **Fase 5 — Câmera Virtual**:
 
 ---
 
-## Fase 5 — Câmera Virtual (investigação e verificação inicial)
+## Fase 5 — Câmera Virtual (fonte sintética)
 
-**Status:** em andamento; suporte de plataforma confirmado neste PC. A fonte de
-mídia virtual e o teste de consumo no OBS ainda não foram implementados.
+**Status:** fonte sintética Media Foundation implementada e testada dentro do
+processo. Registro da câmera e validação no Frame Server/OBS pendentes.
 
 ### O que foi estabelecido
 
@@ -447,8 +447,19 @@ mídia virtual e o teste de consumo no OBS ainda não foram implementados.
   dispositivos físicos. Assim, pode ser usada neste PC sem a placa HDMI.
 - O comando informa explicitamente que a consulta não registra fonte, não cria
   câmera e não valida compatibilidade com OBS.
-- Nenhuma câmera foi registrada e nenhuma configuração global do sistema foi
-  alterada.
+- Implementada a DLL `FrameForgeVirtualCameraSource.dll`, com classe COM
+  `IMFMediaSourceEx`, `IMFMediaStream2`, `IMFGetService` e `IKsControl`.
+- A fonte publica um stream de teste RGB32, 640x360 a 30/1, com barras de cor
+  móveis e timestamps em unidades de 100 ns obtidos de `MFGetSystemTime` (base
+  QPC). Cada pedido `RequestSample` gera uma amostra nova; isto é conteúdo
+  sintético e não é uma medição da captura.
+- A DLL exporta `DllGetClassObject`, `DllCanUnloadNow`, `DllRegisterServer` e
+  `DllUnregisterServer`. Registrar instala a classe COM em
+  `HKLM\\SOFTWARE\\Classes\\CLSID` e requer elevação. Os pontos de registro
+  não foram executados e nenhuma configuração global foi alterada.
+- Criado teste de contrato que instancia a classe diretamente pela factory,
+  consulta o descritor/formato, inicia o source, requisita uma amostra e checa
+  buffer, timestamp e duração, sem consultar dispositivo físico.
 
 ### Prova sintética via câmera virtual (2026-11-10)
 
@@ -476,10 +487,15 @@ Server com a fonte sintética, sem a placa HDMI.
 **Arquivos criados/alterados:**
 
 - Criado `src/capture/VirtualCameraSupport.h` e `.cpp`.
+- Criados `src/virtual_camera/VirtualCameraSource.h`,
+  `SyntheticMediaSource.cpp`, `VirtualCameraSession.h`,
+  `VirtualCameraSession.cpp` e `VirtualCameraSource.def`.
+- Criado `tests/test_virtual_camera_source.cpp`.
 - Alterados `src/main.cpp` e `CMakeLists.txt`.
+- Alterado `tests/CMakeLists.txt`.
 - Alterado `docs/PHASE_PROGRESS.md`.
 
-### Validação local (2026-10-30)
+### Validação local consolidada (2026-11-03)
 
 - SDK Windows 10.0.26100.0 contém `mfvirtualcamera.h` e `mfsensorgroup.lib`.
 - O ambiente tem o SDK de usuário, mas não foram encontrados os diretórios de
@@ -490,21 +506,33 @@ Server com a fonte sintética, sem a placa HDMI.
   sistema. Isso mede apenas disponibilidade da API do Windows.
 - Build Debug limpo em `build-phase5`: concluído com MSVC 19.51.36260.0 e SDK
   10.0.26100.0.
+- A DLL de fonte sintética e o executável de teste compilaram nesse build.
+- `test_virtual_camera_source.exe`: passou; verificou o factory COM, o modo
+  RGB32 640x360 @ 30 FPS, `Start`, `RequestSample`, tamanho de buffer de
+  921.600 bytes, timestamp e duração de 333.333 unidades de 100 ns. Também
+  abriu a fonte via `MFCreateSourceReaderFromMediaSource` e recebeu uma amostra.
+- `dumpbin /EXPORTS` confirmou os quatro exports de servidor COM na DLL.
 - A build padrão no diretório legado `build` falhou com MSVC `C1902` ao abrir
   PDBs existentes. O build limpo também reproduziu `C1902` na verificação do
   compilador quando usou o formato padrão de PDB. Para isolar a validação, o
   build limpo usou `/Z7` (símbolos nos objetos), sem apagar ou substituir os
   artefatos já existentes em `build`.
-- CTest no build limpo: **10/10 testes passaram**.
+- CTest no build limpo: **11/11 testes passaram** (incluindo
+  `VirtualCameraSource`).
 - A ausência da placa HDMI não bloqueou essas verificações. Nenhum resultado de
   frame-rate físico ou de compatibilidade com OBS foi inferido.
 
 ### Limitações e riscos pendentes
 
-- A prova de conceito de câmera ainda não existe: falta incorporar uma fonte
-  COM sintética para exercitar o ciclo Media Foundation, empacotá-la e registrar
-  a classe de fonte. A primeira validação pode usar o padrão sintético da
-  amostra; não depende da placa HDMI.
+- A classe COM ainda não foi registrada, então não existe câmera enumerável no
+  Windows/OBS. `DllRegisterServer` modifica HKLM e não foi chamado.
+- O teste usa a factory diretamente no processo de teste. Ainda não confirma a
+  ativação pela API `MFCreateVirtualCamera`, carga da DLL pelo Frame Server
+  (Local Service/Session 0), permissão do caminho de registro nem enumeração no
+  OBS.
+- Foi adicionada a opção `--virtual-camera-session`: ela cria e inicia a câmera
+  temporária para o usuário atual, aguarda Enter e chama `Stop`/`Shutdown`.
+  Esta opção não foi executada porque a DLL ainda não está registrada.
 - Falta decidir e validar a comunicação da captura com o processo do Frame
   Server, formatos/timestamps publicados e comportamento ao parar ou perder a
   captura. A fila deve ser limitada e suas substituições contabilizadas.
@@ -733,6 +761,49 @@ reconexão e o processo terminou com `S_OK`. Evidências em
 `build-local/validation-1080p50-preview-30m.log`. Uma tentativa anterior
 salva como `validation-1080p50-30m-success.log` durou apenas 409 s e não é o
 ensaio de 30 minutos concluído.
+1. Registrar a DLL de teste com `regsvr32` elevado; `DllRegisterServer` escreve
+   a classe COM em HKLM. Para desfazer, fechar os clientes da câmera e executar
+   `regsvr32 /u` com a mesma DLL. Esses comandos ainda não foram executados.
+2. Rodar `build-phase5/frameforge.exe --virtual-camera-session`, selecionar a
+   câmera sintética no OBS e encerrar com Enter. Isso valida a API e o Frame
+   Server sem a placa HDMI.
+3. Após validar o padrão sintético no OBS, desenhar a ponte interprocessos em
+   função do
+   contexto Local Service/Session 0 do Frame Server, com buffer limitado e
+   contabilização de substituições; então alimentar os frames do FrameForge.
+4. Validar resolução/FPS, estabilidade e desligamento no OBS com frames reais.
+   A placa HDMI
+   será necessária apenas para confirmar a cadeia completa com a fonte real.
+
+Procedimento manual preparado (ainda não executado):
+
+1. Em um terminal elevado, registrar a DLL Release:
+   `regsvr32.exe "build-phase5-release/tests/FrameForgeVirtualCameraSource.dll"`.
+2. No terminal normal, rodar `build-phase5-release/frameforge.exe
+   --virtual-camera-session`, selecionar `FrameForge Synthetic Windows Virtual
+   Camera` no OBS e pressionar Enter no FrameForge para encerrar a sessão.
+3. Após fechar os clientes, remover a classe COM com `regsvr32.exe /u` apontando
+   para a mesma DLL. Esses passos registram/desregistram HKLM e requerem
+   elevação; não foram executados nesta etapa.
+
+### Progresso adicional em 2026-11-03
+
+- Adicionada `RunSyntheticSession()` e opção CLI `--virtual-camera-session`.
+  O ciclo escolhe explicitamente `MFVirtualCameraLifetime_Session` e
+  `MFVirtualCameraAccess_CurrentUser`, inicia a fonte pelo Frame Server, aguarda
+  Enter e solicita encerramento.
+- Build `build-phase5` atualizado: sucesso.
+- CTest atualizado: **11/11 testes passaram**.
+- Build Release limpo em `build-phase5-release`: sucesso com MSVC 19.51 e
+  `/Z7` para evitar o problema local de PDB. CTest Release: **11/11 passaram**.
+- `dumpbin /DEPENDENTS` na DLL Release confirmou dependências do runtime
+  VCRuntime normal (`MSVCP140.dll`, `VCRUNTIME140.dll` e UCRT), sem dependência
+  de runtime debug. A DLL pronta para o procedimento manual está em
+  `build-phase5-release/tests/FrameForgeVirtualCameraSource.dll`.
+- `frameforge.exe --virtual-camera-check` continuou retornando `supported`.
+- `frameforge.exe --help`: confirmou a opção da sessão sintética.
+- Não rodei `DllRegisterServer`, `regsvr32` nem a sessão de câmera. Assim, não
+  houve alteração de HKLM nem registro de câmera nesta etapa.
 
 [MFCreateVirtualCamera]: https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nf-mfvirtualcamera-mfcreatevirtualcamera
 [IMFVirtualCamera]: https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nn-mfvirtualcamera-imfvirtualcamera
@@ -783,3 +854,6 @@ com vídeo aguarda uma sessão com dispositivo enumerado.
 em tela cheia e continua funcionando após reabri-la. A interação da janela
 cheia está validada; resta testar a apresentação de vídeo real no OBS após a
 integração da câmera virtual.
+[requisitos da fonte Media Foundation no Frame Server]: https://learn.microsoft.com/en-us/windows-hardware/drivers/stream/frame-server-custom-media-source
+[MFVirtualCameraLifetime]: https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/ne-mfvirtualcamera-mfvirtualcameralifetime
+[IMFVirtualCamera::Remove]: https://learn.microsoft.com/en-us/windows/win32/api/mfvirtualcamera/nf-mfvirtualcamera-imfvirtualcamera-remove

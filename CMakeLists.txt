@@ -22,6 +22,7 @@ set(FRAMEFORGE_CORE_SOURCES
     src/capture/DeviceCaptureSession.cpp
     src/capture/CaptureRunner.cpp
     src/capture/VirtualCameraSupport.cpp
+    src/virtual_camera/VirtualCameraSession.cpp
     src/preview/D3D11Renderer.cpp
     src/preview/PreviewWindow.cpp
     src/preview/PreviewController.cpp
@@ -101,6 +102,28 @@ target_link_libraries(frameforge_virtual_camera_probe PRIVATE
     mfuuid
     mfsensorgroup
     ole32
+)
+# Isolated synthetic Media Foundation source used to verify the virtual-camera
+# stream contract without a physical capture device. Installation/registration
+# is deliberately a separate packaging step.
+add_library(frameforge_vcam_source SHARED
+    src/virtual_camera/SyntheticMediaSource.cpp
+    src/virtual_camera/VirtualCameraSource.def
+)
+target_include_directories(frameforge_vcam_source PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+target_link_libraries(frameforge_vcam_source PRIVATE
+    mf
+    mfplat
+    mfuuid
+    ole32
+)
+set_target_properties(frameforge_vcam_source PROPERTIES
+    OUTPUT_NAME "FrameForgeVirtualCameraSource"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests"
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests"
 )
 
 # === Tests ===
